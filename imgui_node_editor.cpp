@@ -9,6 +9,12 @@
 // CREDITS
 //   Written by Michal Cichon
 //------------------------------------------------------------------------------
+
+// Compatibility: IM_TRUNC was removed in ImGui >= 1.88, imgui-node-editor still uses it
+#ifndef IM_TRUNC
+# define IM_TRUNC(x) ((int)(x))
+#endif
+
 # include "imgui_node_editor_internal.h"
 # include <cstdio> // snprintf
 # include <string>
@@ -45,6 +51,7 @@ namespace {
         rect.Max.y = IM_TRUNC(rect.Max.y);
     }
 }
+#if IMGUI_VERSION_NUM < 18700
 namespace ImGui {
     ImGuiKey GetKeyIndex(ImGuiKey key)
     {
@@ -52,6 +59,7 @@ namespace ImGui {
         return key; // already the correct 'index' in modern ImGui
     }
 }
+#endif
 
 
 
