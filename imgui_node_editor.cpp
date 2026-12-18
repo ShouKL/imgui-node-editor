@@ -4626,7 +4626,6 @@ bool ed::CreateItemAction::Process(const Control& control)
         if (control.HotPin)
         {
             DropPin(control.HotPin);
-
             if (m_UserAction == UserAccept)
                 freePin = control.HotPin;
         }

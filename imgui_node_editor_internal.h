@@ -1435,6 +1435,9 @@ struct EditorContext
         m_NavigateAction.NavigateTo(bounds, zoomMode, duration);
     }
 
+    // 以当前视图中心为锚点缩放（factor > 1 放大，< 1 缩小）
+    void ZoomBy(float factor);
+
     void RegisterAnimation(Animation* animation);
     void UnregisterAnimation(Animation* animation);
 
